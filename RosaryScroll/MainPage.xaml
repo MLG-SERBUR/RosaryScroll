@@ -25,6 +25,7 @@
                     <Grid Width="{Binding ViewportWidth, ElementName=ImageScrollViewer}"
                           Height="{Binding ViewportHeight, ElementName=ImageScrollViewer}">
                         <Image Source="{Binding ImageSource}"
+                               AutomationProperties.Name="{Binding MysteryName}"
                                Stretch="Uniform"
                                HorizontalAlignment="Stretch"
                                VerticalAlignment="Stretch" />

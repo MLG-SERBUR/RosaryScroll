@@ -10,7 +10,6 @@ namespace RosaryScroll
 {
     public sealed partial class MainPage : Page
     {
-        private readonly List<MysteryGroup> _mysteries;
         private Visibility _uiVisibility = Visibility.Collapsed;
         private string _setName = "Joyful";
         private List<MysteryGroup> _currentSetMysteries;
@@ -19,10 +18,6 @@ namespace RosaryScroll
         public MainPage()
         {
             InitializeComponent();
-
-            _mysteries = RosaryData.CreateMysteries();
-            SetMysterySet(_setName);
-            UpdateHeader();
         }
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
@@ -37,9 +32,9 @@ namespace RosaryScroll
             if (e.Parameter is string setName && !string.IsNullOrEmpty(setName))
             {
                 _setName = setName;
-                SetMysterySet(_setName);
-                UpdateHeader();
             }
+
+            SetMysterySet(_setName);
         }
 
         protected override void OnNavigatedFrom(NavigationEventArgs e)
@@ -150,7 +145,7 @@ namespace RosaryScroll
 
         private void UpdateHeader()
         {
-            if (TitleText == null || ProgressText == null || InstructionText == null || _mysteries == null)
+            if (TitleText == null || ProgressText == null)
             {
                 return;
             }
@@ -165,7 +160,7 @@ namespace RosaryScroll
 
         private void SetMysterySet(string setName)
         {
-            _currentSetMysteries = _mysteries.FindAll(m => m.SetName == setName);
+            _currentSetMysteries = RosaryData.CreateMysteries(setName);
             _currentMysteryIndex = 0;
             MysteryContent.Content = _currentSetMysteries.Count > 0 ? _currentSetMysteries[0] : null;
             UpdateHeader();
